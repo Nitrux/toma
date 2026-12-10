@@ -1,0 +1,93 @@
+# Translations for Toma notification messages.
+msgid ""
+msgstr ""
+"Project-Id-Version: Toma\n"
+"PO-Revision-Date: 2026-12-10 00:00+0000\n"
+"Last-Translator: TolkTolk\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+
+msgid "Screenshot Cancelled"
+msgstr "Capture d’écran annulée"
+
+msgid "No selection made."
+msgstr "Aucune sélection effectuée."
+
+msgid "Screenshot Failed"
+msgstr "Échec de la capture d’écran"
+
+msgid "Could not capture image."
+msgstr "Impossible de capturer l’image."
+
+msgid "Screenshot Saved"
+msgstr "Capture d’écran enregistrée"
+
+msgid "Also copied to clipboard."
+msgstr "Également copié dans le presse-papiers."
+
+msgid "Could not copy to clipboard."
+msgstr "Impossible de copier dans le presse-papiers."
+
+msgid "Saved to: %1\n\n%2"
+msgstr "Enregistré dans : %1\n\n%2"
+
+msgid "Open Pix"
+msgstr "Ouvrir Pix"
+
+msgid "Open Clip"
+msgstr "Ouvrir Clip"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Screen Capture Cancelled"
+msgstr "Capture d’écran annulée"
+
+msgid "Screen Capture Already Running"
+msgstr "Une capture vidéo est déjà en cours"
+
+msgid "Stop the active recording before starting another one."
+msgstr "Arrêtez l’enregistrement en cours avant d’en démarrer un autre."
+
+msgid "Screen Capture Starting"
+msgstr "Démarrage de l’enregistrement de l’écran"
+
+msgid "Recording starts in %1 second."
+msgid_plural "Recording starts in %1 seconds."
+msgstr[0] "L’enregistrement commence dans %1 seconde."
+msgstr[1] "L’enregistrement commence dans %1 secondes."
+
+msgid "Screen Capture Started"
+msgstr "Enregistrement de l’écran démarré"
+
+msgid "Recording is active. Use Stop to end the recording."
+msgstr "L’enregistrement est en cours. Utilisez Arrêter pour y mettre fin."
+
+msgid "Recording is active. To stop recording, run: toma record -stop."
+msgstr "L’enregistrement est en cours. Pour l’arrêter, exécutez : toma record -stop."
+
+msgid "Screen Capture Saved"
+msgstr "Enregistrement de l’écran enregistré"
+
+msgid "Saved to: %1"
+msgstr "Enregistré dans : %1"
+
+msgid "Could not save video file."
+msgstr "Impossible d’enregistrer le fichier vidéo."
+
+msgid "Stopping Screen Capture"
+msgstr "Arrêt de l’enregistrement de l’écran"
+
+msgid "Finishing and saving the recording."
+msgstr "Finalisation et enregistrement de la vidéo."
+
+msgid "No Active Recording"
+msgstr "Aucun enregistrement en cours"
+
+msgid "There is no screen recording to stop."
+msgstr "Aucun enregistrement vidéo n’est à arrêter."

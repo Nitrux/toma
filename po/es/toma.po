@@ -1,0 +1,93 @@
+# Translations for Toma notification messages.
+msgid ""
+msgstr ""
+"Project-Id-Version: Toma\n"
+"PO-Revision-Date: 2026-12-10 00:00+0000\n"
+"Last-Translator: TolkTolk\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+
+msgid "Screenshot Cancelled"
+msgstr "Captura de pantalla cancelada"
+
+msgid "No selection made."
+msgstr "No se seleccionó nada."
+
+msgid "Screenshot Failed"
+msgstr "Error al tomar la captura de pantalla"
+
+msgid "Could not capture image."
+msgstr "No se pudo capturar la imagen."
+
+msgid "Screenshot Saved"
+msgstr "Captura de pantalla guardada"
+
+msgid "Also copied to clipboard."
+msgstr "También se copió al portapapeles."
+
+msgid "Could not copy to clipboard."
+msgstr "No se pudo copiar al portapapeles."
+
+msgid "Saved to: %1\n\n%2"
+msgstr "Guardado en: %1\n\n%2"
+
+msgid "Open Pix"
+msgstr "Abrir Pix"
+
+msgid "Open Clip"
+msgstr "Abrir Clip"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Screen Capture Cancelled"
+msgstr "Captura de pantalla cancelada"
+
+msgid "Screen Capture Already Running"
+msgstr "Ya hay una grabación de pantalla en curso"
+
+msgid "Stop the active recording before starting another one."
+msgstr "Detén la grabación actual antes de iniciar otra."
+
+msgid "Screen Capture Starting"
+msgstr "Iniciando la grabación de pantalla"
+
+msgid "Recording starts in %1 second."
+msgid_plural "Recording starts in %1 seconds."
+msgstr[0] "La grabación comienza en %1 segundo."
+msgstr[1] "La grabación comienza en %1 segundos."
+
+msgid "Screen Capture Started"
+msgstr "Grabación de pantalla iniciada"
+
+msgid "Recording is active. Use Stop to end the recording."
+msgstr "La grabación está en curso. Usa Detener para finalizarla."
+
+msgid "Recording is active. To stop recording, run: toma record -stop."
+msgstr "La grabación está en curso. Para detenerla, ejecuta: toma record -stop."
+
+msgid "Screen Capture Saved"
+msgstr "Grabación de pantalla guardada"
+
+msgid "Saved to: %1"
+msgstr "Guardado en: %1"
+
+msgid "Could not save video file."
+msgstr "No se pudo guardar el archivo de video."
+
+msgid "Stopping Screen Capture"
+msgstr "Deteniendo la grabación de pantalla"
+
+msgid "Finishing and saving the recording."
+msgstr "Finalizando y guardando la grabación."
+
+msgid "No Active Recording"
+msgstr "No hay ninguna grabación activa"
+
+msgid "There is no screen recording to stop."
+msgstr "No hay ninguna grabación de pantalla que detener."

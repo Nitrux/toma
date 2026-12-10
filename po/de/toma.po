@@ -1,0 +1,93 @@
+# Translations for Toma notification messages.
+msgid ""
+msgstr ""
+"Project-Id-Version: Toma\n"
+"PO-Revision-Date: 2026-12-10 00:00+0000\n"
+"Last-Translator: TolkTolk\n"
+"Language-Team: German\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+
+msgid "Screenshot Cancelled"
+msgstr "Screenshot abgebrochen"
+
+msgid "No selection made."
+msgstr "Keine Auswahl getroffen."
+
+msgid "Screenshot Failed"
+msgstr "Screenshot fehlgeschlagen"
+
+msgid "Could not capture image."
+msgstr "Bild konnte nicht aufgenommen werden."
+
+msgid "Screenshot Saved"
+msgstr "Screenshot gespeichert"
+
+msgid "Also copied to clipboard."
+msgstr "Ebenfalls in die Zwischenablage kopiert."
+
+msgid "Could not copy to clipboard."
+msgstr "Konnte nicht in die Zwischenablage kopiert werden."
+
+msgid "Saved to: %1\n\n%2"
+msgstr "Gespeichert unter: %1\n\n%2"
+
+msgid "Open Pix"
+msgstr "Pix öffnen"
+
+msgid "Open Clip"
+msgstr "Clip öffnen"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Screen Capture Cancelled"
+msgstr "Bildschirmaufnahme abgebrochen"
+
+msgid "Screen Capture Already Running"
+msgstr "Bildschirmaufnahme läuft bereits"
+
+msgid "Stop the active recording before starting another one."
+msgstr "Beenden Sie die laufende Aufnahme, bevor Sie eine neue starten."
+
+msgid "Screen Capture Starting"
+msgstr "Bildschirmaufnahme wird gestartet"
+
+msgid "Recording starts in %1 second."
+msgid_plural "Recording starts in %1 seconds."
+msgstr[0] "Die Aufnahme beginnt in %1 Sekunde."
+msgstr[1] "Die Aufnahme beginnt in %1 Sekunden."
+
+msgid "Screen Capture Started"
+msgstr "Bildschirmaufnahme gestartet"
+
+msgid "Recording is active. Use Stop to end the recording."
+msgstr "Die Aufnahme läuft. Wählen Sie „Stopp“, um sie zu beenden."
+
+msgid "Recording is active. To stop recording, run: toma record -stop."
+msgstr "Die Aufnahme läuft. Beenden Sie sie mit: toma record -stop."
+
+msgid "Screen Capture Saved"
+msgstr "Bildschirmaufnahme gespeichert"
+
+msgid "Saved to: %1"
+msgstr "Gespeichert unter: %1"
+
+msgid "Could not save video file."
+msgstr "Videodatei konnte nicht gespeichert werden."
+
+msgid "Stopping Screen Capture"
+msgstr "Bildschirmaufnahme wird beendet"
+
+msgid "Finishing and saving the recording."
+msgstr "Aufnahme wird abgeschlossen und gespeichert."
+
+msgid "No Active Recording"
+msgstr "Keine aktive Aufnahme"
+
+msgid "There is no screen recording to stop."
+msgstr "Es läuft keine Bildschirmaufnahme, die beendet werden kann."

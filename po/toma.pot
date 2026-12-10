@@ -1,0 +1,85 @@
+# Toma notification messages.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Screenshot Cancelled"
+msgstr ""
+
+msgid "No selection made."
+msgstr ""
+
+msgid "Screenshot Failed"
+msgstr ""
+
+msgid "Could not capture image."
+msgstr ""
+
+msgid "Screenshot Saved"
+msgstr ""
+
+msgid "Also copied to clipboard."
+msgstr ""
+
+msgid "Could not copy to clipboard."
+msgstr ""
+
+msgid "Saved to: %1\n\n%2"
+msgstr ""
+
+msgid "Open Pix"
+msgstr ""
+
+msgid "Open Clip"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Screen Capture Cancelled"
+msgstr ""
+
+msgid "Screen Capture Already Running"
+msgstr ""
+
+msgid "Stop the active recording before starting another one."
+msgstr ""
+
+msgid "Screen Capture Starting"
+msgstr ""
+
+msgid "Recording starts in %1 second."
+msgid_plural "Recording starts in %1 seconds."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Screen Capture Started"
+msgstr ""
+
+msgid "Recording is active. Use Stop to end the recording."
+msgstr ""
+
+msgid "Recording is active. To stop recording, run: toma record -stop."
+msgstr ""
+
+msgid "Screen Capture Saved"
+msgstr ""
+
+msgid "Saved to: %1"
+msgstr ""
+
+msgid "Could not save video file."
+msgstr ""
+
+msgid "Stopping Screen Capture"
+msgstr ""
+
+msgid "Finishing and saving the recording."
+msgstr ""
+
+msgid "No Active Recording"
+msgstr ""
+
+msgid "There is no screen recording to stop."
+msgstr ""

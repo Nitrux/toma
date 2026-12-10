@@ -6,6 +6,7 @@
 #include <charconv>
 #include <cerrno>
 #include <chrono>
+#include <clocale>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
@@ -34,6 +35,7 @@
 #include <variant>
 #include <vector>
 #include <linux/fs.h>
+#include <libintl.h>
 
 #include "config.h"
 
@@ -531,13 +533,68 @@ struct OpenAction {
     std::string executable;
 };
 
+std::string translated(std::string_view message) {
+    const std::string source(message);
+    const char* result = dgettext("toma", source.c_str());
+    return result ? std::string(result) : source;
+}
+
+std::string translatedPlural(std::string_view singular, std::string_view plural,
+                             unsigned long count) {
+    const std::string singularSource(singular);
+    const std::string pluralSource(plural);
+    const char* result = dngettext("toma", singularSource.c_str(), pluralSource.c_str(), count);
+    return result ? std::string(result) : (count == 1 ? singularSource : pluralSource);
+}
+
+std::string formatTranslation(std::string_view format,
+                              const std::vector<std::string>& values) {
+    std::string result;
+    result.reserve(format.size());
+    for (std::size_t position = 0; position < format.size();) {
+        if (format[position] == '%' && position + 1 < format.size()
+            && format[position + 1] >= '1' && format[position + 1] <= '9') {
+            std::size_t end = position + 1;
+            std::size_t index = 0;
+            while (end < format.size() && format[end] >= '0' && format[end] <= '9') {
+                index = index * 10 + static_cast<std::size_t>(format[end] - '0');
+                ++end;
+            }
+            if (index > 0 && index <= values.size()) {
+                result += values[index - 1];
+                position = end;
+                continue;
+            }
+        }
+        result += format[position++];
+    }
+    return result;
+}
+
+std::string translatedFormat(std::string_view message,
+                             const std::vector<std::string>& values) {
+    return formatTranslation(translated(message), values);
+}
+
+std::string translatedPluralFormat(std::string_view singular, std::string_view plural,
+                                   unsigned long count,
+                                   const std::vector<std::string>& values) {
+    return formatTranslation(translatedPlural(singular, plural, count), values);
+}
+
+void initializeTranslations() {
+    std::setlocale(LC_MESSAGES, "");
+    bindtextdomain("toma", TOMA_LOCALEDIR);
+    bind_textdomain_codeset("toma", "UTF-8");
+}
+
 OpenAction getOpenAction(std::string_view captureType) {
     const bool isScreenshot = captureType == "screenshot";
     const std::string application = isScreenshot ? "pix" : "clip";
     if (const auto executable = findExecutable(application)) {
-        return {std::format("Open {}", isScreenshot ? "Pix" : "Clip"), executable->string()};
+        return {translated(isScreenshot ? "Open Pix" : "Open Clip"), executable->string()};
     }
-    return {"Open", findExecutable("xdg-open").value_or(fs::path("xdg-open")).string()};
+    return {translated("Open"), findExecutable("xdg-open").value_or(fs::path("xdg-open")).string()};
 }
 
 std::string shellQuote(std::string_view value) {
@@ -599,9 +656,11 @@ void spawnNotificationAction(const std::vector<std::string>& notificationArgumen
 void notify(std::string_view urgency, std::string_view icon, std::string_view title,
             std::string_view body, std::string_view actionLabel = {},
             std::string_view opener = {}, std::string_view file = {}) {
+    const std::string localizedTitle = translated(title);
+    const std::string localizedBody = translated(body);
     std::vector<std::string> arguments{
-        "notify-send", "-a", std::string(title), "-u", std::string(urgency),
-        "-i", std::string(icon), std::string(title), std::string(body)
+        "notify-send", "-a", localizedTitle, "-u", std::string(urgency),
+        "-i", std::string(icon), localizedTitle, localizedBody
     };
 
     if (actionLabel.empty() || opener.empty() || file.empty()) {
@@ -609,7 +668,7 @@ void notify(std::string_view urgency, std::string_view icon, std::string_view ti
         return;
     }
 
-    arguments.push_back(std::format("--action=default={}", actionLabel));
+    arguments.push_back(std::format("--action=default={}", translated(actionLabel)));
     spawnNotificationAction(arguments, std::string(opener), fs::path(file));
 }
 
@@ -1503,11 +1562,11 @@ bool captureScreenshot(CaptureMode mode, const TomaConfig& config) {
     const ProcessResult clipboard = runProcess({"wl-copy", "-t", "image/png"},
                                                 {false, false, true, std::nullopt, outputFile});
     const std::string clipboardMessage = processSucceeded(clipboard)
-        ? "Also copied to clipboard."
-        : "Could not copy to clipboard.";
+        ? translated("Also copied to clipboard.")
+        : translated("Could not copy to clipboard.");
     const OpenAction openAction = getOpenAction("screenshot");
     notify("normal", outputFile.string(), "Screenshot Saved",
-           std::format("Saved to: {}\n\n{}", outputFile.string(), clipboardMessage),
+           translatedFormat("Saved to: %1\n\n%2", {outputFile.string(), clipboardMessage}),
            openAction.label, openAction.executable, outputFile.string());
     return true;
 }
@@ -1557,8 +1616,11 @@ bool recordScreen(CaptureMode mode, bool launchedFromValenz, const TomaConfig& c
     const fs::path temporaryFile = createTemporaryFile(outputDirectory, "." + config.recordingFormat);
     RecordingSignalGuard signalGuard;
     if (config.recordingCountdown > 0) {
+        const std::string countdown = std::to_string(config.recordingCountdown);
         notify("normal", "media-record", "Screen Capture Starting",
-               std::format("Recording starts in {} seconds.", config.recordingCountdown));
+               translatedPluralFormat("Recording starts in %1 second.",
+                                      "Recording starts in %1 seconds.",
+                                      config.recordingCountdown, {countdown}));
         for (unsigned int second = 0; second < config.recordingCountdown; ++second) {
             if (recordingStopRequested) {
                 std::error_code cleanupError;
@@ -1569,9 +1631,9 @@ bool recordScreen(CaptureMode mode, bool launchedFromValenz, const TomaConfig& c
         }
     }
     notify("normal", "media-record", "Screen Capture Started",
-           launchedFromValenz
+           translated(launchedFromValenz
                ? "Recording is active. Use Stop to end the recording."
-               : "Recording is active. To stop recording, run: toma record -stop.");
+               : "Recording is active. To stop recording, run: toma record -stop."));
     if (recordingStopRequested) {
         std::error_code cleanupError;
         fs::remove(temporaryFile, cleanupError);
@@ -1598,7 +1660,7 @@ bool recordScreen(CaptureMode mode, bool launchedFromValenz, const TomaConfig& c
     if (saved) {
         const OpenAction openAction = getOpenAction("record");
         notify("normal", "video-x-generic", "Screen Capture Saved",
-               std::format("Saved to: {}", outputFile.string()),
+               translatedFormat("Saved to: %1", {outputFile.string()}),
                openAction.label, openAction.executable, outputFile.string());
     } else {
         std::error_code cleanupError;
@@ -1634,6 +1696,7 @@ void printUsage(const char* programName) {
 }
 
 int main(int argc, char* argv[]) {
+    initializeTranslations();
     if (argc != 3 && argc != 4) {
         printUsage(argv[0]);
         return 2;

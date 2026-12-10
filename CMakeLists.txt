@@ -31,8 +31,18 @@ endif()
 
 add_executable(toma src/main.cpp src/config.cpp src/config.h)
 target_compile_features(toma PRIVATE cxx_std_23)
+target_compile_definitions(toma PRIVATE TOMA_LOCALEDIR="${CMAKE_INSTALL_FULL_LOCALEDIR}")
+find_package(Intl)
+if(Intl_FOUND)
+    target_link_libraries(toma PRIVATE Intl::Intl)
+endif()
 set_target_properties(toma PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+foreach(locale es zh_CN de pt_BR it fr)
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/po/${locale}/LC_MESSAGES/toma.mo"
+        DESTINATION "${CMAKE_INSTALL_LOCALEDIR}/${locale}/LC_MESSAGES")
+endforeach()
 
 install(TARGETS toma
     RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")

@@ -1,85 +1,131 @@
-# Toma notification messages.
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the toma package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: toma\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/toma/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-msgid "Screenshot Cancelled"
-msgstr ""
-
-msgid "No selection made."
-msgstr ""
-
-msgid "Screenshot Failed"
-msgstr ""
-
-msgid "Could not capture image."
-msgstr ""
-
-msgid "Screenshot Saved"
-msgstr ""
-
+#: src/main.cpp:1568
 msgid "Also copied to clipboard."
 msgstr ""
 
+#: src/main.cpp:1561
+msgid "Could not capture image."
+msgstr ""
+
+#: src/main.cpp:1569
 msgid "Could not copy to clipboard."
 msgstr ""
 
-msgid "Saved to: %1\n\n%2"
+#: src/main.cpp:1671
+msgid "Could not save video file."
 msgstr ""
 
-msgid "Open Pix"
+#: src/main.cpp:1680
+msgid "Finishing and saving the recording."
 msgstr ""
 
-msgid "Open Clip"
+#: src/main.cpp:1683
+msgid "No Active Recording"
 msgstr ""
 
+#: src/main.cpp:1530 src/main.cpp:1608
+msgid "No selection made."
+msgstr ""
+
+#: src/main.cpp:600
 msgid "Open"
 msgstr ""
 
-msgid "Screen Capture Cancelled"
+#: src/main.cpp:598
+msgid "Open Clip"
 msgstr ""
 
-msgid "Screen Capture Already Running"
+#: src/main.cpp:598
+msgid "Open Pix"
 msgstr ""
 
-msgid "Stop the active recording before starting another one."
+#: src/main.cpp:1639
+msgid "Recording is active. To stop recording, run: toma record -stop."
 msgstr ""
 
-msgid "Screen Capture Starting"
+#: src/main.cpp:1638
+msgid "Recording is active. Use Stop to end the recording."
 msgstr ""
 
+#: src/main.cpp:1624
 msgid "Recording starts in %1 second."
 msgid_plural "Recording starts in %1 seconds."
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Screen Capture Started"
-msgstr ""
-
-msgid "Recording is active. Use Stop to end the recording."
-msgstr ""
-
-msgid "Recording is active. To stop recording, run: toma record -stop."
-msgstr ""
-
-msgid "Screen Capture Saved"
-msgstr ""
-
+#: src/main.cpp:1666
 msgid "Saved to: %1"
 msgstr ""
 
-msgid "Could not save video file."
+#: src/main.cpp:1572
+msgid ""
+"Saved to: %1\n"
+"\n"
+"%2"
 msgstr ""
 
+#: src/main.cpp:1614
+msgid "Screen Capture Already Running"
+msgstr ""
+
+#: src/main.cpp:1608
+msgid "Screen Capture Cancelled"
+msgstr ""
+
+#: src/main.cpp:1671 src/main.cpp:1719 src/main.cpp:1746
+msgid "Screen Capture Failed"
+msgstr ""
+
+#: src/main.cpp:1665
+msgid "Screen Capture Saved"
+msgstr ""
+
+#: src/main.cpp:1636
+msgid "Screen Capture Started"
+msgstr ""
+
+#: src/main.cpp:1623
+msgid "Screen Capture Starting"
+msgstr ""
+
+#: src/main.cpp:1530
+msgid "Screenshot Cancelled"
+msgstr ""
+
+#: src/main.cpp:1561
+msgid "Screenshot Failed"
+msgstr ""
+
+#: src/main.cpp:1571
+msgid "Screenshot Saved"
+msgstr ""
+
+#: src/main.cpp:1615
+msgid "Stop the active recording before starting another one."
+msgstr ""
+
+#: src/main.cpp:1679
 msgid "Stopping Screen Capture"
 msgstr ""
 
-msgid "Finishing and saving the recording."
-msgstr ""
-
-msgid "No Active Recording"
-msgstr ""
-
+#: src/main.cpp:1683
 msgid "There is no screen recording to stop."
 msgstr ""

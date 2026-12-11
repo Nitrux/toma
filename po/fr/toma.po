@@ -2,92 +2,134 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Toma\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/toma/issues\n"
 "PO-Revision-Date: 2026-12-10 00:00+0000\n"
 "Last-Translator: TolkTolk\n"
 "Language-Team: French\n"
 "Language: fr\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: TolkTolk\n"
 
-
-msgid "Screenshot Cancelled"
-msgstr "Capture d’écran annulée"
-
-msgid "No selection made."
-msgstr "Aucune sélection effectuée."
-
-msgid "Screenshot Failed"
-msgstr "Échec de la capture d’écran"
-
-msgid "Could not capture image."
-msgstr "Impossible de capturer l’image."
-
-msgid "Screenshot Saved"
-msgstr "Capture d’écran enregistrée"
-
+#: src/main.cpp:1568
 msgid "Also copied to clipboard."
 msgstr "Également copié dans le presse-papiers."
 
+#: src/main.cpp:1561
+msgid "Could not capture image."
+msgstr "Impossible de capturer l’image."
+
+#: src/main.cpp:1569
 msgid "Could not copy to clipboard."
 msgstr "Impossible de copier dans le presse-papiers."
 
-msgid "Saved to: %1\n\n%2"
-msgstr "Enregistré dans : %1\n\n%2"
+#: src/main.cpp:1671
+msgid "Could not save video file."
+msgstr "Impossible d’enregistrer le fichier vidéo."
 
-msgid "Open Pix"
-msgstr "Ouvrir Pix"
+#: src/main.cpp:1680
+msgid "Finishing and saving the recording."
+msgstr "Finalisation et enregistrement de la vidéo."
 
-msgid "Open Clip"
-msgstr "Ouvrir Clip"
+#: src/main.cpp:1683
+msgid "No Active Recording"
+msgstr "Aucun enregistrement en cours"
 
+#: src/main.cpp:1530 src/main.cpp:1608
+msgid "No selection made."
+msgstr "Aucune sélection effectuée."
+
+#: src/main.cpp:600
 msgid "Open"
 msgstr "Ouvrir"
 
-msgid "Screen Capture Cancelled"
-msgstr "Capture d’écran annulée"
+#: src/main.cpp:598
+msgid "Open Clip"
+msgstr "Ouvrir Clip"
 
-msgid "Screen Capture Already Running"
-msgstr "Une capture vidéo est déjà en cours"
+#: src/main.cpp:598
+msgid "Open Pix"
+msgstr "Ouvrir Pix"
 
-msgid "Stop the active recording before starting another one."
-msgstr "Arrêtez l’enregistrement en cours avant d’en démarrer un autre."
+#: src/main.cpp:1639
+msgid "Recording is active. To stop recording, run: toma record -stop."
+msgstr ""
+"L’enregistrement est en cours. Pour l’arrêter, exécutez : toma record -stop."
 
-msgid "Screen Capture Starting"
-msgstr "Démarrage de l’enregistrement de l’écran"
+#: src/main.cpp:1638
+msgid "Recording is active. Use Stop to end the recording."
+msgstr "L’enregistrement est en cours. Utilisez Arrêter pour y mettre fin."
 
+#: src/main.cpp:1624
 msgid "Recording starts in %1 second."
 msgid_plural "Recording starts in %1 seconds."
 msgstr[0] "L’enregistrement commence dans %1 seconde."
 msgstr[1] "L’enregistrement commence dans %1 secondes."
 
-msgid "Screen Capture Started"
-msgstr "Enregistrement de l’écran démarré"
-
-msgid "Recording is active. Use Stop to end the recording."
-msgstr "L’enregistrement est en cours. Utilisez Arrêter pour y mettre fin."
-
-msgid "Recording is active. To stop recording, run: toma record -stop."
-msgstr "L’enregistrement est en cours. Pour l’arrêter, exécutez : toma record -stop."
-
-msgid "Screen Capture Saved"
-msgstr "Enregistrement de l’écran enregistré"
-
+#: src/main.cpp:1666
 msgid "Saved to: %1"
 msgstr "Enregistré dans : %1"
 
-msgid "Could not save video file."
-msgstr "Impossible d’enregistrer le fichier vidéo."
+#: src/main.cpp:1572
+msgid ""
+"Saved to: %1\n"
+"\n"
+"%2"
+msgstr ""
+"Enregistré dans : %1\n"
+"\n"
+"%2"
 
+#: src/main.cpp:1614
+msgid "Screen Capture Already Running"
+msgstr "Une capture vidéo est déjà en cours"
+
+#: src/main.cpp:1608
+msgid "Screen Capture Cancelled"
+msgstr "Capture d’écran annulée"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["bcf2ed9047104a4ad5432d342da73bead3713812c04431312df2274e6f0dde7e",
+# "contextual:d1d10971bdfe4cd51a78346d1ead2b20de0167cbf0d57f0b3d858af210ca55d6"]]
+#: src/main.cpp:1671 src/main.cpp:1719 src/main.cpp:1746
+msgid "Screen Capture Failed"
+msgstr "Échec de la capture d'écran"
+
+#: src/main.cpp:1665
+msgid "Screen Capture Saved"
+msgstr "Enregistrement de l’écran enregistré"
+
+#: src/main.cpp:1636
+msgid "Screen Capture Started"
+msgstr "Enregistrement de l’écran démarré"
+
+#: src/main.cpp:1623
+msgid "Screen Capture Starting"
+msgstr "Démarrage de l’enregistrement de l’écran"
+
+#: src/main.cpp:1530
+msgid "Screenshot Cancelled"
+msgstr "Capture d’écran annulée"
+
+#: src/main.cpp:1561
+msgid "Screenshot Failed"
+msgstr "Échec de la capture d’écran"
+
+#: src/main.cpp:1571
+msgid "Screenshot Saved"
+msgstr "Capture d’écran enregistrée"
+
+#: src/main.cpp:1615
+msgid "Stop the active recording before starting another one."
+msgstr "Arrêtez l’enregistrement en cours avant d’en démarrer un autre."
+
+#: src/main.cpp:1679
 msgid "Stopping Screen Capture"
 msgstr "Arrêt de l’enregistrement de l’écran"
 
-msgid "Finishing and saving the recording."
-msgstr "Finalisation et enregistrement de la vidéo."
-
-msgid "No Active Recording"
-msgstr "Aucun enregistrement en cours"
-
+#: src/main.cpp:1683
 msgid "There is no screen recording to stop."
 msgstr "Aucun enregistrement vidéo n’est à arrêter."

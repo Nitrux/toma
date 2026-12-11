@@ -2,91 +2,132 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Toma\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/toma/issues\n"
 "PO-Revision-Date: 2026-12-10 00:00+0000\n"
 "Last-Translator: TolkTolk\n"
 "Language-Team: Chinese (Simplified)\n"
 "Language: zh_CN\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: TolkTolk\n"
 
-
-msgid "Screenshot Cancelled"
-msgstr "截图已取消"
-
-msgid "No selection made."
-msgstr "未进行选择。"
-
-msgid "Screenshot Failed"
-msgstr "截图失败"
-
-msgid "Could not capture image."
-msgstr "无法捕获图像。"
-
-msgid "Screenshot Saved"
-msgstr "截图已保存"
-
+#: src/main.cpp:1568
 msgid "Also copied to clipboard."
 msgstr "也已复制到剪贴板。"
 
+#: src/main.cpp:1561
+msgid "Could not capture image."
+msgstr "无法捕获图像。"
+
+#: src/main.cpp:1569
 msgid "Could not copy to clipboard."
 msgstr "无法复制到剪贴板。"
 
-msgid "Saved to: %1\n\n%2"
-msgstr "已保存到：%1\n\n%2"
+#: src/main.cpp:1671
+msgid "Could not save video file."
+msgstr "无法保存视频文件。"
 
-msgid "Open Pix"
-msgstr "打开 Pix"
+#: src/main.cpp:1680
+msgid "Finishing and saving the recording."
+msgstr "正在完成并保存录制文件。"
 
-msgid "Open Clip"
-msgstr "打开 Clip"
+#: src/main.cpp:1683
+msgid "No Active Recording"
+msgstr "没有正在进行的录制"
 
+#: src/main.cpp:1530 src/main.cpp:1608
+msgid "No selection made."
+msgstr "未进行选择。"
+
+#: src/main.cpp:600
 msgid "Open"
 msgstr "打开"
 
-msgid "Screen Capture Cancelled"
-msgstr "屏幕捕获已取消"
+#: src/main.cpp:598
+msgid "Open Clip"
+msgstr "打开 Clip"
 
-msgid "Screen Capture Already Running"
-msgstr "屏幕录制已在运行"
+#: src/main.cpp:598
+msgid "Open Pix"
+msgstr "打开 Pix"
 
-msgid "Stop the active recording before starting another one."
-msgstr "请先停止当前录制，再开始新的录制。"
+#: src/main.cpp:1639
+msgid "Recording is active. To stop recording, run: toma record -stop."
+msgstr "屏幕正在录制。运行 toma record -stop 以停止录制。"
 
-msgid "Screen Capture Starting"
-msgstr "正在启动屏幕录制"
+#: src/main.cpp:1638
+msgid "Recording is active. Use Stop to end the recording."
+msgstr "屏幕正在录制。点击“停止”结束录制。"
 
+#: src/main.cpp:1624
 msgid "Recording starts in %1 second."
 msgid_plural "Recording starts in %1 seconds."
 msgstr[0] "录制将在 %1 秒后开始。"
 
-msgid "Screen Capture Started"
-msgstr "屏幕录制已开始"
-
-msgid "Recording is active. Use Stop to end the recording."
-msgstr "屏幕正在录制。点击“停止”结束录制。"
-
-msgid "Recording is active. To stop recording, run: toma record -stop."
-msgstr "屏幕正在录制。运行 toma record -stop 以停止录制。"
-
-msgid "Screen Capture Saved"
-msgstr "屏幕录制已保存"
-
+#: src/main.cpp:1666
 msgid "Saved to: %1"
 msgstr "已保存到：%1"
 
-msgid "Could not save video file."
-msgstr "无法保存视频文件。"
+#: src/main.cpp:1572
+msgid ""
+"Saved to: %1\n"
+"\n"
+"%2"
+msgstr ""
+"已保存到：%1\n"
+"\n"
+"%2"
 
+#: src/main.cpp:1614
+msgid "Screen Capture Already Running"
+msgstr "屏幕录制已在运行"
+
+#: src/main.cpp:1608
+msgid "Screen Capture Cancelled"
+msgstr "屏幕捕获已取消"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ce780ae31e5bcdbb0ee74107d3d7b798a8ecb34f89dcd0a91e5b344a7a115b90",
+# "contextual:96350903cd0372f7ebb2abab03b73025610c397038dc08cc1d98768295e789f8"]]
+#: src/main.cpp:1671 src/main.cpp:1719 src/main.cpp:1746
+msgid "Screen Capture Failed"
+msgstr "屏幕捕获失败"
+
+#: src/main.cpp:1665
+msgid "Screen Capture Saved"
+msgstr "屏幕录制已保存"
+
+#: src/main.cpp:1636
+msgid "Screen Capture Started"
+msgstr "屏幕录制已开始"
+
+#: src/main.cpp:1623
+msgid "Screen Capture Starting"
+msgstr "正在启动屏幕录制"
+
+#: src/main.cpp:1530
+msgid "Screenshot Cancelled"
+msgstr "截图已取消"
+
+#: src/main.cpp:1561
+msgid "Screenshot Failed"
+msgstr "截图失败"
+
+#: src/main.cpp:1571
+msgid "Screenshot Saved"
+msgstr "截图已保存"
+
+#: src/main.cpp:1615
+msgid "Stop the active recording before starting another one."
+msgstr "请先停止当前录制，再开始新的录制。"
+
+#: src/main.cpp:1679
 msgid "Stopping Screen Capture"
 msgstr "正在停止屏幕录制"
 
-msgid "Finishing and saving the recording."
-msgstr "正在完成并保存录制文件。"
-
-msgid "No Active Recording"
-msgstr "没有正在进行的录制"
-
+#: src/main.cpp:1683
 msgid "There is no screen recording to stop."
 msgstr "没有可停止的屏幕录制。"

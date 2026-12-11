@@ -39,6 +39,9 @@
 
 #include "config.h"
 
+// Mark messages translated later by the notification helpers.
+#define N_(message) message
+
 namespace fs = std::filesystem;
 
 namespace {
@@ -592,9 +595,9 @@ OpenAction getOpenAction(std::string_view captureType) {
     const bool isScreenshot = captureType == "screenshot";
     const std::string application = isScreenshot ? "pix" : "clip";
     if (const auto executable = findExecutable(application)) {
-        return {translated(isScreenshot ? "Open Pix" : "Open Clip"), executable->string()};
+        return {translated(isScreenshot ? N_("Open Pix") : N_("Open Clip")), executable->string()};
     }
-    return {translated("Open"), findExecutable("xdg-open").value_or(fs::path("xdg-open")).string()};
+    return {translated(N_("Open")), findExecutable("xdg-open").value_or(fs::path("xdg-open")).string()};
 }
 
 std::string shellQuote(std::string_view value) {
@@ -1524,7 +1527,7 @@ bool captureScreenshot(CaptureMode mode, const TomaConfig& config) {
         if (selectionCancelledByExistingProcess) {
             return false;
         }
-        notify("low", "dialog-information", "Screenshot Cancelled", "No selection made.");
+        notify("low", "dialog-information", N_("Screenshot Cancelled"), N_("No selection made."));
         return false;
     }
 
@@ -1555,18 +1558,18 @@ bool captureScreenshot(CaptureMode mode, const TomaConfig& config) {
     if (!success) {
         std::error_code cleanupError;
         fs::remove(temporaryFile, cleanupError);
-        notify("critical", "dialog-error", "Screenshot Failed", "Could not capture image.");
+        notify("critical", "dialog-error", N_("Screenshot Failed"), N_("Could not capture image."));
         return false;
     }
 
     const ProcessResult clipboard = runProcess({"wl-copy", "-t", "image/png"},
                                                 {false, false, true, std::nullopt, outputFile});
     const std::string clipboardMessage = processSucceeded(clipboard)
-        ? translated("Also copied to clipboard.")
-        : translated("Could not copy to clipboard.");
+        ? translated(N_("Also copied to clipboard."))
+        : translated(N_("Could not copy to clipboard."));
     const OpenAction openAction = getOpenAction("screenshot");
-    notify("normal", outputFile.string(), "Screenshot Saved",
-           translatedFormat("Saved to: %1\n\n%2", {outputFile.string(), clipboardMessage}),
+    notify("normal", outputFile.string(), N_("Screenshot Saved"),
+           translatedFormat(N_("Saved to: %1\n\n%2"), {outputFile.string(), clipboardMessage}),
            openAction.label, openAction.executable, outputFile.string());
     return true;
 }
@@ -1602,14 +1605,14 @@ bool recordScreen(CaptureMode mode, bool launchedFromValenz, const TomaConfig& c
         if (selectionCancelledByExistingProcess) {
             return false;
         }
-        notify("low", "dialog-information", "Screen Capture Cancelled", "No selection made.");
+        notify("low", "dialog-information", N_("Screen Capture Cancelled"), N_("No selection made."));
         return false;
     }
 
     RecordingState recordingState;
     if (!recordingState.acquire()) {
-        notify("low", "media-record", "Screen Capture Already Running",
-               "Stop the active recording before starting another one.");
+        notify("low", "media-record", N_("Screen Capture Already Running"),
+               N_("Stop the active recording before starting another one."));
         return false;
     }
 
@@ -1617,7 +1620,7 @@ bool recordScreen(CaptureMode mode, bool launchedFromValenz, const TomaConfig& c
     RecordingSignalGuard signalGuard;
     if (config.recordingCountdown > 0) {
         const std::string countdown = std::to_string(config.recordingCountdown);
-        notify("normal", "media-record", "Screen Capture Starting",
+        notify("normal", "media-record", N_("Screen Capture Starting"),
                translatedPluralFormat("Recording starts in %1 second.",
                                       "Recording starts in %1 seconds.",
                                       config.recordingCountdown, {countdown}));
@@ -1630,10 +1633,10 @@ bool recordScreen(CaptureMode mode, bool launchedFromValenz, const TomaConfig& c
             std::this_thread::sleep_for(std::chrono::seconds(1));
         }
     }
-    notify("normal", "media-record", "Screen Capture Started",
+    notify("normal", "media-record", N_("Screen Capture Started"),
            translated(launchedFromValenz
-               ? "Recording is active. Use Stop to end the recording."
-               : "Recording is active. To stop recording, run: toma record -stop."));
+               ? N_("Recording is active. Use Stop to end the recording.")
+               : N_("Recording is active. To stop recording, run: toma record -stop.")));
     if (recordingStopRequested) {
         std::error_code cleanupError;
         fs::remove(temporaryFile, cleanupError);
@@ -1659,13 +1662,13 @@ bool recordScreen(CaptureMode mode, bool launchedFromValenz, const TomaConfig& c
     const bool saved = recorded && finalizeCapture(temporaryFile, outputFile, outputDirectory, "screencast", config.recordingFormat);
     if (saved) {
         const OpenAction openAction = getOpenAction("record");
-        notify("normal", "video-x-generic", "Screen Capture Saved",
-               translatedFormat("Saved to: %1", {outputFile.string()}),
+        notify("normal", "video-x-generic", N_("Screen Capture Saved"),
+               translatedFormat(N_("Saved to: %1"), {outputFile.string()}),
                openAction.label, openAction.executable, outputFile.string());
     } else {
         std::error_code cleanupError;
         fs::remove(temporaryFile, cleanupError);
-        notify("critical", "dialog-error", "Screen Capture Failed", "Could not save video file.");
+        notify("critical", "dialog-error", N_("Screen Capture Failed"), N_("Could not save video file."));
     }
 
     return saved;
@@ -1673,11 +1676,11 @@ bool recordScreen(CaptureMode mode, bool launchedFromValenz, const TomaConfig& c
 
 bool stopRecording() {
     if (RecordingState::requestStop()) {
-        notify("normal", "media-record", "Stopping Screen Capture",
-               "Finishing and saving the recording.");
+        notify("normal", "media-record", N_("Stopping Screen Capture"),
+               N_("Finishing and saving the recording."));
         return true;
     }
-    notify("low", "dialog-information", "No Active Recording", "There is no screen recording to stop.");
+    notify("low", "dialog-information", N_("No Active Recording"), N_("There is no screen recording to stop."));
     return false;
 }
 
@@ -1713,7 +1716,7 @@ int main(int argc, char* argv[]) {
         try {
             return stopRecording() ? 0 : 1;
         } catch (const std::exception& exception) {
-            notify("critical", "dialog-error", "Screen Capture Failed", exception.what());
+            notify("critical", "dialog-error", N_("Screen Capture Failed"), exception.what());
             std::cerr << "toma: " << exception.what() << '\n';
             return 1;
         }
@@ -1740,7 +1743,7 @@ int main(int argc, char* argv[]) {
             return recordScreen(mode, launchedFromValenz, config) ? 0 : 1;
         }
     } catch (const std::exception& exception) {
-        notify("critical", "dialog-error", "Screen Capture Failed", exception.what());
+        notify("critical", "dialog-error", N_("Screen Capture Failed"), exception.what());
         std::cerr << "toma: " << exception.what() << '\n';
         return 1;
     }

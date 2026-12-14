@@ -1589,10 +1589,16 @@ void appendRecordingArguments(std::vector<std::string>& arguments, const TomaCon
     }
 
     if (config.audioEnabled) {
-        if (config.audioDevice == "default")
+        arguments.push_back("--audio-backend=pipewire");
+        if (config.audioDevice == "default") {
             arguments.push_back("--audio");
-        else
-            arguments.push_back("--audio=" + config.audioDevice);
+        } else {
+            // PipeWire captures a sink directly instead of its PulseAudio monitor source.
+            std::string device = config.audioDevice;
+            if (device.ends_with(".monitor"))
+                device.resize(device.size() - std::string_view(".monitor").size());
+            arguments.push_back("--audio=" + device);
+        }
     }
 }
 

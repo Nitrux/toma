@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(toma VERSION 0.0.1 LANGUAGES CXX)
+project(toma VERSION 0.0.2 LANGUAGES CXX)
 
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
     set(CMAKE_INSTALL_PREFIX "/usr" CACHE PATH "Install path prefix" FORCE)
